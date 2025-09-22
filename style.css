@@ -1,0 +1,110 @@
+/* General Styling */
+body {
+    margin: 0;
+    font-family: 'Lato', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #333;
+    background: linear-gradient(-45deg, #fbc2eb, #a6c1ee, #fbc2eb, #a6c1ee);
+    background-size: 400% 400%;
+    animation: gradientBG 20s ease infinite;
+    padding: 20px;
+    box-sizing: border-box;
+}
+@keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+.card {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(12px);
+    text-align: center;
+    max-width: 800px;
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease-in-out;
+}
+.card:hover {
+    transform: translateY(-5px);
+}
+.card.wide-card { max-width: 1400px; padding: 40px 20px; }
+
+/* Typography */
+h2 { font-family: 'Pacifico', cursive; font-size: 3rem; color: #333; margin-bottom: 40px; }
+.birthday-title {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, #d4418e, #0652dd);
+    background-size: 100% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.birthday-message, .special-message-box p { font-size: 1.1rem; line-height: 1.8; text-align: justify; }
+
+/* Buttons & Interactive Elements */
+.button { 
+    display: inline-block;
+    background: linear-gradient(45deg, #d4418e, #0652dd);
+    color: white;
+    padding: 15px 35px;
+    margin-top: 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+.button.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.button:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); }
+
+/* Page Specifics */
+.profile-photo { width: 250px; height: 250px; border-radius: 100%; object-fit: cover; border: 8px solid white; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2); margin: 0 auto 25px auto; }
+.memories-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; width: 100%; }
+.memory-item { background: rgba(255, 255, 255, 0.6); border-radius: 16px; padding: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: transform 0.2s; }
+.memory-item:hover { transform: translateY(-5px); }
+.memory-item img { width: 100%; border-radius: 12px; margin-bottom: 10px; }
+.special-message-box { margin-top: 20px; padding: 30px; background: rgba(245, 245, 245, 0.7); border-radius: 16px; border-left: 5px solid #d4418e; }
+#countdown { font-size: 6rem; font-weight: 700; color: #d4418e; min-height: 120px; display: flex; align-items: center; justify-content: center; }
+.final-message { font-size: 1.5rem; }
+
+/* Decorative Title for Page 5 */
+.decorative-title {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #555;
+    font-size: 2.5rem;
+}
+.decorative-title::before, .decorative-title::after {
+    content: '';
+    flex: 1;
+    border-bottom: 2px solid #ddd;
+}
+.decorative-title::before { margin-right: 1em; }
+.decorative-title::after { margin-left: 1em; }
+
+/* Modal Styles for Biography Pop-ups (if you decide to add them back) */
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.6); }
+.modal-content { background-color: #fefefe; margin: 15% auto; padding: 30px; border-radius: 16px; width: 90%; max-width: 600px; position: relative; box-shadow: 0 5px 20px rgba(0,0,0,0.3); animation: fadeIn 0.5s; }
+.close-button { color: #aaa; float: right; font-size: 28px; font-weight: bold; position: absolute; top: 10px; right: 20px; cursor: pointer; }
+@keyframes fadeIn { from {opacity: 0; transform: scale(0.9);} to {opacity: 1; transform: scale(1);} }
+.bio-content { display: none; }
+#photo-page9 {
+    /* Change this value to adjust the width of the image on page 9 */
+    flex-basis: px; 
+}
+.memory-item h3 h4 h5 {
+    text-align: center;
+    font-family: 'Lato', sans-serif; /* Or whichever font you prefer */
+    color: #333; /* A dark grey color */
+    margin-bottom: 10px; /* Adds space between the heading and the photo */
+    font-size: 1.1rem;
+}
